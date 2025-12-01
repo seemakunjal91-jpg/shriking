@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Text Growing & Shrinking</title>
+</head>
+<body>
+
+<h1 id="text">TEXT-GROWING</h1>
+
+<script>
+    let size = 10;              // starting font size
+    let growing = true;         // state flag
+    const text = document.getElementById("text");
+
+    const timer = setInterval(() => {
+        if (growing) {
+            size++;
+            text.style.color = "red";
+            text.innerHTML = "TEXT-GROWING";
+            text.style.fontSize = size + "pt";
+
+            if (size >= 50) {
+                growing = false; // switch to shrinking
+            }
+        } else {
+            size--;
+            text.style.color = "blue";
+            text.innerHTML = "TEXT-SHRINKING";
+            text.style.fontSize = size + "pt";
+
+            if (size <= 10) {
+                growing = true; // optional: start growing again
+            }
+        }
+    }, 100);
+</script>
+
+</body>
+</html>
